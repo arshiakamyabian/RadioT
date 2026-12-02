@@ -4,6 +4,16 @@ A 24/7 live community web radio. Everyone hears the same song at the same moment
 direct audio link), vote on what plays next, and the person whose song is on air can go live on camera
 (video only — the mic is impossible by design). Professional, precomputed crossfades between every track.
 
+## Listen live
+
+**▶ [radiot-web.vercel.app](https://radiot-web.vercel.app)**: open it and press play.
+
+| Service    | Live URL                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Web        | [radiot-web.vercel.app](https://radiot-web.vercel.app)                                     |
+| API health | [radiot-api.vercel.app/health](https://radiot-api.vercel.app/health)                       |
+| Timeline   | [radiot-api.vercel.app/api/now-playing](https://radiot-api.vercel.app/api/now-playing)     |
+
 Docs: [`CLAUDE.md`](./CLAUDE.md) (handbook) · [`docs/architecture.md`](./docs/architecture.md) ·
 [`docs/plan.md`](./docs/plan.md) · [`docs/deploy.md`](./docs/deploy.md) · [`docs/observability.md`](./docs/observability.md) ·
 [`docs/MARKETING.md`](./docs/MARKETING.md) · [`docs/progress.md`](./docs/progress.md)
@@ -27,15 +37,11 @@ pnpm fallback:demo && pnpm fallback:import       # synthesize + ingest royalty-f
 
 Tip: once the Vercel projects exist, `vercel env pull` in `apps/api` fills in the storage variables.
 
-Open http://localhost:3000 and press play. Sign-in magic links are printed in the API log unless
+Open `localhost:3000` and press play. Sign-in magic links are printed in the API log unless
 `SMTP_URL` is set. Make yourself admin with `pnpm admin:grant you@example.com`. Live video needs a
 LiveKit Cloud project (`LIVEKIT_*` in `apps/api/.env`, `NEXT_PUBLIC_LIVEKIT_URL` in the web env).
 
-| Service    | URL                                   |
-| ---------- | ------------------------------------- |
-| Web        | http://localhost:3000                 |
-| API health | http://localhost:4000/health          |
-| Timeline   | http://localhost:4000/api/now-playing |
+Local ports: web `localhost:3000`, API `localhost:4000` (health at `/health`, timeline at `/api/now-playing`), worker `localhost:4100`.
 
 Deploying: see [`docs/deploy.md`](./docs/deploy.md) (three Vercel projects: web, api, worker).
 
