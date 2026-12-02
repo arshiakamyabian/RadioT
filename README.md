@@ -1,8 +1,7 @@
 # RadioT
 
 A 24/7 live community web radio. Everyone hears the same song at the same moment; listeners request songs (upload or
-direct audio link), vote on what plays next, and the person whose song is on air can go live on camera
-(video only — the mic is impossible by design). Professional, precomputed crossfades between every track.
+direct audio link) and vote on what plays next. Professional, precomputed crossfades between every track.
 
 ## Listen live
 
@@ -38,8 +37,7 @@ pnpm fallback:demo && pnpm fallback:import       # synthesize + ingest royalty-f
 Tip: once the Vercel projects exist, `vercel env pull` in `apps/api` fills in the storage variables.
 
 Open `localhost:3000` and press play. Sign-in magic links are printed in the API log unless
-`SMTP_URL` is set. Make yourself admin with `pnpm admin:grant you@example.com`. Live video needs a
-LiveKit Cloud project (`LIVEKIT_*` in `apps/api/.env`, `NEXT_PUBLIC_LIVEKIT_URL` in the web env).
+`SMTP_URL` is set. Make yourself admin with `pnpm admin:grant you@example.com`.
 
 Local ports: web `localhost:3000`, API `localhost:4000` (health at `/health`, timeline at `/api/now-playing`), worker `localhost:4100`.
 
